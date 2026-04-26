@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Inspector: Ultra Edition</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce7f3 0%, #fef3c7 100%);
+            color: #4b5563;
+            overflow: hidden;
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 380px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border: 5px solid #fbcfe8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- THE AMAZING SCANNING FEATURE --- */
+        .scan-line {
+            width: 100%;
+            height: 6px;
+            background: rgba(244, 114, 182, 0.6);
+            box-shadow: 0 0 15px #f472b6;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: scanMove 2.5s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scanMove {
+            0% { top: 0%; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .emoji-display { font-size: 5rem; margin-bottom: 0.5rem; z-index: 5; }
+        .title { font-size: 1.6rem; color: #db2777; font-weight: 800; text-transform: uppercase; }
+        .description { font-size: 1.05rem; line-height: 1.5; font-weight: 500; }
+
+        .btn {
+            background-color: #f472b6;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(244, 114, 182, 0.4);
+            z-index: 5;
+        }
+
+        .btn:hover:not(:disabled) { transform: scale(1.05); background-color: #ec4899; }
+        .btn:disabled { background-color: #d1d5db; cursor: not-allowed; box-shadow: none; }
+
+        /* The special "Visit Again" button style */
+        .btn-visit {
+            background-color: #fde68a;
+            color: #92400e;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
+            border: 2px solid #fcd34d;
+            margin-top: 5px;
+        }
+        .btn-visit:hover {
+            background-color: #fcd34d;
+            transform: scale(1.02);
+        }
+
+        .hidden { display: none !important; }
+        .flex { display: flex !important; }
+        .bounce { animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* Contract Checkbox Styling */
+        .contract { font-size: 0.85rem; color: #6b7280; display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+
+        /* Floating Hearts Animation */
+        .heart { position: absolute; font-size: 1.5rem; animation: floatUp 2s ease-out forwards; pointer-events: none; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="page-container flex">
+        <div class="emoji-display">🕵️‍♂️🐾</div>
+        <h1 class="title">INSPECTION TIME!</h1>
+        <p class="description">
+            The Cat Inspector is here.I heard bootiful hooman is sad from past days. Please sign the mandatory medical waiver to proceed.
+        </p>
+        <label class="contract">
+            <input type="checkbox" id="waiver" onclick="toggleBtn()"> 
+            I agree to provide 1 head-scratch per minute.
+        </label>
+        <button id="startBtn" onclick="nextPage(2)" class="btn" disabled>Meow? (Please Sign)</button>
+    </div>
+
+    <div id="page2" class="page-container hidden">
+        <div class="emoji-display">🐈‍⬛📋</div>
+        <p class="description">
+            "So, you're the bootifull woman with the Sadness Bug? Sit down. My medical license is a picture of a salmon, but trust me."
+        </p>
+        <button onclick="nextPage(3)" class="btn" style="background-color: #fb923c;">TAKE A SEAT🐱</button>
+    </div>
+
+    <div id="page3" class="page-container hidden">
+        <div class="scan-line"></div>
+        <div class="emoji-display">⚡🐱⚡</div>
+        <h1 class="title" style="color: #8b5cf6;">DEEP SCAN...</h1>
+        <p id="scan-thought" class="description" style="font-style: italic; color: #8b5cf6;">
+            Initializing purr-tocols...
+        </p>
+        <p class="description" style="color: #db2777; font-weight: bold;">
+            DELETING SADNESS... 99%
+        </p>
+        <button id="fixBtn" onclick="nextPage(4)" class="btn hidden" style="background-color: #8b5cf6;">PAW-SITIVE ENERGY SENT PURRR</button>
+    </div>
+
+    <div id="page4" class="page-container hidden" style="border-color: #86efac;">
+        <div class="emoji-display bounce" id="final-cat">😻</div>
+        <h1 class="title" style="color: #16a34a;">CLEARED!</h1>
+        <p class="description">
+            You are legally required to be happy now. <br>
+            <b>Boop the cat's nose for a bonus reward!</b>
+        </p>
+        <button onclick="createHeart(event)" class="btn" style="background-color: #22c55e; padding: 0.5rem 1.5rem;">👃 BOOP</button>
+        
+        <button onclick="location.reload()" class="btn btn-visit">Visit Dr. Whiskers again 😺</button>
+        
+        <p class="description" style="font-size: 0.8rem; margin-top: 10px;">Checkup done! Have a happieee Timessss!</p>
+    </div>
+
+    <script>
+        function toggleBtn() {
+            const checkbox = document.getElementById('waiver');
+            const btn = document.getElementById('startBtn');
+            if(checkbox.checked) {
+                btn.disabled = false;
+                btn.innerText = "Visit Dr.Whiskers";
+            } else {
+                btn.disabled = true;
+                btn.innerText = "Meow? (Please Sign)";
+            }
+        }
+
+        function nextPage(num) {
+            document.querySelectorAll('div[id^="page"]').forEach(p => {
+                p.classList.add('hidden');
+                p.classList.remove('flex');
+            });
+            const next = document.getElementById('page' + num);
+            next.classList.remove('hidden');
+            next.classList.add('flex');
+
+            if(num === 3) {
+                startScanning();
+            }
+        }
+
+        function startScanning() {
+            const thoughts = [
+                "Locating the Sadness Bug...",
+                "Bug found hiding behind a hairball!",
+                "Applying emergency chin-rub logic...",
+                "Uploading 500GB of 'zoomies'...",
+                "Success! Mood recalibrated."
+            ];
+            let i = 0;
+            const thoughtElement = document.getElementById('scan-thought');
+            const interval = setInterval(() => {
+                thoughtElement.innerText = thoughts[i];
+                i++;
+                if(i === thoughts.length) {
+                    clearInterval(interval);
+                    document.getElementById('fixBtn').classList.remove('hidden');
+                }
+            }, 1200);
+        }
+
+        function createHeart(e) {
+            for(let i=0; i<8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerText = '💖';
+                heart.style.left = (e.clientX - 20 + (Math.random() * 40)) + 'px';
+                heart.style.top = (e.clientY - 20) + 'px';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+            document.getElementById('final-cat').innerText = '🌈😸';
+        }
+    </script>
+</body>
+</html>
